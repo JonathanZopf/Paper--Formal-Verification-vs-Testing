@@ -1,0 +1,87 @@
+\documentclass[a4paper,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning}
+
+% Set page geometry
+\geometry{a4paper, margin=1in}
+
+% Title and author
+\title{Formal Verification vs. Traditional Testing in Safety-Critical Systems}
+\author{Jonathan Zopf}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\section{Theoretical Background}
+\subsection{Safety-critical systems}
+Safety-critical systems are those whose failure to meet operational requirements could result in significant harm to people, property or the environment. \cite{Singh2019} Examples include systems used in aviation, healthcare, nuclear power plants, and automotive safety systems. John C. Knight asserts that "If the failure of a system could lead to consequences that are determined to be unacceptable, then the system is safety-critical." \cite{Knight2002}.
+
+However, there are variations of this definition: For instance, Ian Sommerville in "Software Engineering" reduces the scope of consequences for Safety-critical systems only to the physical integrity of humans. He furthermore distinguishes between primary safety-critical systems whose malfunction can directly lead to harm for humans, and secondary safety-critical systems whose failure only indirectly increases the likelihood of harm. For instance, outage in infrastructure such as a sewage treatment system will not immeadiatly cause injury or death, but can result in health hazards if not properly managed quickly. \cite{Sommerville2013}.
+
+For the purpose of this paper, we will use the broader definition of safety-critical systems that includes both direct and indirect harm to humans, property, or the environment.
+
+\subsection{Traditional Testing Methods}
+\subsubsection{Definition}
+The ISO Standard 24765 defines software testing as "an activity in which a system is executed under specified conditions, the results are observed or recorded, and an evaluation is made of some aspect of the system". It assures that the software meets its requirements and identifies defects. [TODO: Add quote]
+
+In this definition, note testing is conducted under specified conditions, meaning that only a finite set of input values and scenarios are tested. This inherently limits the ability of traditional testing to cover all possible states of a system. To mitigate this limitation, input values of the same equivalence class are grouped together, and only representative values from each class are tested. INSERT QUOTE.
+However, this approach can miss edge cases or unexpected interactions between components that may lead to failures in real-world scenarios.
+
+In summary, software testing is limited to proving existence of bugs, but inadequate to prove their absence. \cite{Dijkstra1972}
+
+\subsubsection{Methods}
+Approaches and techniques for dynamic software testing can be classified in various ways. One of the most common is to differenciate between static and dynamic testing: Static testing involves reviewing the code without executing the program, while dynamic testing involves executing the software with various inputs to observe its behavior \cite{Kaner1999}. The most established example of static testing is code inspections, where developers manually inspect the source code to identify potential errors \cite{Myers1978}. 
+
+Contrary, dynamic software testing is usually categorized into four different levels, each focusing on specific aspects of the system \cite{Dennis2015}:
+\begin{itemize}
+    \item \textbf{Unit Testing}: Testing individual components or modules of a system in isolation to ensure they function correctly.
+    \item \textbf{Integration Testing}: Testing the interactions between integrated components or systems to ensure they work together as intended.
+    \item \textbf{System Testing}: Testing the complete and integrated system to verify that it meets the specified requirements.
+    \item \textbf{Acceptance Testing}: Conducted to determine whether the system meets the business requirements and is ready for deployment.
+\end{itemize}
+
+A white-box (sometimes called glass-box) testing approach, where the internal structure is known and used for establishing input values that would likely trigger failures \cite{Kaner1999} can be employed at the unit, integration, and system testing levels. In contrast, black-box testing, where only inputs and outputs are considered, without knowledge of the internal workings \cite{Gao2003}, can be applied at all four levels. Both approaches fall under dynamic testing by definition. \cite{Kaner1999}
+
+\subsection{Formal Verification Methods}
+Formal verification employs mathematical theorems to “ensure that a design conforms to some precisely expressed notion of functional correctness”. \cite{Bjesse2005}. It involves creating a formal model of the system using mathematical semantics \cite{Seshia2018} and using logical reasoning to prove that certain properties hold true for all possible states of the system.
+
+Traditional testing methods involve executing a system with a set of test cases with different input values to identify defects. While testing can demonstrate the presence of bugs, it cannot prove their absence. In contrast, formal verification provides theorethical mathematical guarantees about system properties, making it particularly valuable in safety-critical contexts.
+
+The following diagram, courtesy of John Harris \cite{HarrisonUnknownYear}, illustrates how the system is abstracted via a mathematical model, which is then specified mathematically to verify that it meets the actual requirements.
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    box/.style={draw, rectangle, minimum width=5cm, minimum height=1cm, align=center},
+    solidbox/.style={box, solid},
+    dashedbox/.style={box, dashed},
+    arrow/.style={->, >=stealth'}
+]
+
+    % Nodes
+    \node[dashedbox] (actualsystem) {Actual System};
+    \node[solidbox, above=of actualsystem] (mathmodel) {Mathematical model};
+    \node[solidbox, above=of mathmodel] (mathspec) {Mathematical specification};
+    \node[dashedbox, above=of mathspec] (actualreq) {Actual requirements};
+
+    % Arrows
+    \draw[arrow] (actualsystem) -- (mathmodel);
+    \draw[arrow] (mathmodel) -- (mathspec);
+    \draw[arrow] (mathspec) -- (actualreq);
+
+\end{tikzpicture}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
