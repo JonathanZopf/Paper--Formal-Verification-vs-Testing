@@ -40,11 +40,12 @@ Software failures in safety-critical systems can lead to catastrophic consequenc
 \subsection{Safety-critical systems}
 Safety-critical systems are those whose failure to meet operational requirements could result in unacceptable outcomes \cite{Knight2002}. This includes harm to the physical integrity of human beings \cite{Sommerville2013}, or - on a broader view - significant damage to property or the environment. \cite{Singh2019} Examples include systems used in aviation, healthcare, nuclear power plants, and automotive safety systems. Additionally, failure of so-called secondary safety-critical systems, such as infrastructure systems (e.g., water treatment plants, electrical grids) can also increase the likelihood of harm if not properly managed quickly, despite not directly causing harm on their own \cite{Sommerville2013}. For the purpose of this paper, we will consider both primary and secondary safety-critical systems whose failure could lead to significant harm for human life, property, or the environment or increase the likelihood of such negative outcomes.
 
-\subsection{Testing Methods}
+\subsection{Software Testing}
 \subsubsection{Definition}
 The ISO Standard 24765 defines software testing as "an activity in which a system is executed under specified conditions, the results are observed or recorded, and an evaluation is made of some aspect of the system" \cite{Iso24765}. It the process of executing the software to identify defects \cite{Myers1979} \cite{Myers2011}. Defects (according to the ISO Standard) are an imperfection in a software product where it does not meet its requirements. Defects are introduced by an error, which is a human mistake during the software development process \cite{Iso24765} \cite{Burnstein2003}. Finding such defects via testing is a precondition to replace them with corrected implementations, thereby ensuring a high quality of the software.
 
-\subsubsection{Methods}
+\subsubsection{Classification of Methods}
+\label{Software Testing - Classification of Methods}
 Approaches and techniques for software testing can be classified in various ways. One of the most common is to differenciate between static and dynamic testing: Static testing involves reviewing the code without executing the program, while dynamic testing involves executing the software with various inputs to observe its behavior \cite{Kaner1999}. The most established example of static testing is code inspections, where developers manually inspect the source code to identify potential errors \cite{Myers1978}. 
 
 Contrary, dynamic software testing is usually categorized into four different levels, each focusing on specific aspects of the system \cite{Dennis2015}:
@@ -57,15 +58,7 @@ Contrary, dynamic software testing is usually categorized into four different le
 
 A white-box (sometimes called glass-box) testing approach, where the internal structure is known and used for establishing input values that would likely trigger failures \cite{Kaner1999} can be employed at the unit, integration, and system testing levels. In contrast, black-box testing, where only inputs and outputs are considered, without knowledge of the internal workings \cite{Gao2003}, can be applied at all four levels. Both approaches fall under dynamic testing by definition. \cite{Kaner1999}
 
-\subsubsection{Limitations}
-Testing can only be conducted with a finite set of input values and scenarios. This inherently limits the ability of traditional testing to cover all possible states of a system. \cite{Kaner1999} To mitigate this limitation, input values of the same equivalence class are grouped together, and only representative values from each class are tested. \cite{Black2007} However, this approach still can miss edge cases or unexpected interactions between components that may lead to failures in real-world scenarios. In summary, software testing is limited to proving existence of bugs, but inadequate to prove their absence. \cite{Dijkstra1972}
-
-Another common objection against comprehensive testing is the high cost and time consumption associated with it. For instance, it is estimated that testing activities can account for roughly 50\% of the development time and more than 50\% of the overall project costs. \cite{Myers2011}.
-
-The human factor can also severely limit the effectiveness of testing: Testers are confronted with a multitude of cognitive biases \cite{Mohanani2020}. This effect is particularly pronounced if one of the developers has to test their own code, why this should be avoided. \cite{Burnstein2003}. Kaner et al. also outline that a false understanding of the goal of testing within management, that it's about proving the correctness of the software, might exert pressure on testers to overlook potential issues \cite{Kaner1999}.
-
-\subsection{Formal Verification}
-\subsubsection{Definition}
+\subsection{Formal Verification - An Overview}
 Formal verification employs mathematical theorems to “ensure that a design conforms to some precisely expressed notion of functional correctness”. \cite{Bjesse2005}. It involves creating a formal model of the system using mathematical semantics \cite{Seshia2018} and using logical reasoning to prove that certain properties hold true for all possible states of the system. In contrast to traditional software testing, formal verification provides theoretical mathematical guarantees about system properties.
 
 The following diagram, courtesy of John Harris \cite{HarrisonUnknownYear}, illustrates how the system is abstracted via a mathematical model, which is then specified mathematically to verify that it meets the actual requirements.
@@ -90,8 +83,9 @@ The following diagram, courtesy of John Harris \cite{HarrisonUnknownYear}, illus
 
 \end{tikzpicture}
 
-\subsubsection{Model Checking}
+Most research in formal verification focuses on two main approaches: model checking and deductive verification. The following sections provide an overview of both methods.
 
+\subsection{Model Checking}
 \subsubsection{Definition}
 Model checking is a verification technique where all possible states of a system are exhaustively explored to verify whether certain properties hold true. The system is represented as a finite-state model, and temporal logic is often used to specify the properties to be verified \cite{Baier2008}.
 
@@ -178,7 +172,7 @@ Temporal logic extends classical logic with operators that allow to express prop
 
 There are several subtypes of temporal logic, each with its own syntax and semantics. The two most commonly used in formal verification are Linear Temporal Logic (LTL) and Computation Tree Logic (CTL). LTL is used to specify properties along linear sequences of states, while CTL allows for branching structures, enabling reasoning about multiple possible future paths. \cite{Clarke2018} These logics are too extensive to be covered in in mathematical detail here. However, it's important to note that LTL and CTL each have their own set of temporal operators, resulting that some formulas can be expressed in one logic but not the other. However, because checking LTL requires exponential time in the size of the formula, while CTL can be checked in linear time, CTL is often preferred for model checking in practice, despite being generally less expresive.\cite{Vardi2001}
 
-\subsection{Running verification with Model Checkers}
+\subsubsection{Running verification with Model Checkers}
 The final step in model checking is to use a model checker, which is an automated tool or algorithm that systematically explores the state space of the Kripke structure and checks whether the specified temporal logic properties hold true. If a property is violated, the model checker provides a counterexample trace that demonstrates how the violation occurs, allowing developers to identify and fix potential issues in the system design. \cite{Clarke2008}
 
 Over the decades, numerous model checking tools with their unique approches have been developed. They can be subdivded into the following approaches:
@@ -189,20 +183,15 @@ Over the decades, numerous model checking tools with their unique approches have
     \item \textbf{Abstraction model checking}: This approach abstracts the system to a simpler model without ever examining the corresponding unabstracted model. This approach favors performance over precision. \cite{Clarke1994} \cite{Jhala2009}.
     \item \textbf{Execution-based model checking}: This approach uses the actual source code of the system to explore the states, while constricting the resources the software can run on. \cite{Jhala2009}. By doing so, it is possible to verify the actual implementation insteafd of a model. \cite{Godefroid1997}
 \end{itemize}
-\subsection{Practical Tools for Model Solving}
+\subsubsection{Practical Tools for Model Solving}
 Several practical tools for model checking have been developed over the years. Some of the most notable ones include:
 \begin{itemize}
     \item \textbf{SPIN}: A widely used open source model checker for verifying the correctness of multi-threaded software systems. It uses the Promela modeling language and supports LTL natively. \cite{Holzmann1997} \cite{Holzmann2004}
     \item \textbf{SLAM}: A model checker developed by Microsoft Research that focuses on verifying C programs (e.g. drivers). It uses predicate abstraction and counterexample-guided abstraction refinement (CEGAR) to analyze software systems. \cite{Ball2004}
     \item \textbf{Java Pathfinder (JPF)}: An open-source model checker for Java programs developed by NASA. It explores all possible execution paths of Java programs by executing them on the Java Virtual Machine (JVM) to detect errors such as deadlocks. \cite{Visser2003}
 \end{itemize}
-\subsubsection{Strengths and Limitations}
-Clarke et al. highlight three strengths of model checking \cite{Clarke2018}: First, it can be fully automated, meaning no verification expertise is required to verify a hardware or software system. Second, it can be used at any stage of the development process, from early design to the final source code. Third, model checking works well for concurrent systems, where multiple components operate simultaneously and interact with each other, which is notoriously to replicate and to test.
 
-The biggest drawback of model checking is the state explosion problem where an exponential growth of the state space occurs as the system complexity increases. \cite{McMillan1993} Since every state represents a memory snapshot of the system, the number of states grows exponentially with the number of variables in the system. \cite{Clarke2018} This can lead to infeasibility in verifying even smaller systems, as the number of states to be explored becomes unmanageable. Even though various techniques such as symbolic model checking \cite{McMillan1993} and bounded model checking \cite{Clarke2001} have been developed to mitigate this issue \cite{Clarke2012}, it remains a significant challenge in the field of formal verification.
-
-Furthermore, many systems in practice do simply not have a finite number of states, for instance when using unbounded data structures. In such cases, abstraction or approximation techniques must be employed to create a finite model that can be analyzed, which may introduce inaccuracies or miss certain behaviors of the original system. In these cases, a proof of correctness for the abstracted model does not necessarily imply correctness of the actual system. \cite{Clarke2018} \cite{Dingel1995}
-\subsubsection{Deductive Verification}
+\subsection{Deductive Verification}
 \subsubsection{Definition}
 Deductive verification is a formal verification technique that uses logical interference (deduction) to prove that a program corresponds to formally defined specifications at all execution paths. \cite{Hähnle2019} It involves annotating the code with preconditions, postconditions and invariants. This process of establishing formal specifications is done by using mathematical logic. \cite{Müller2019} Then, verification conditions are generated from the specifications resulting in a set of logical formulas. These formulas are then proven using automated theorem provers or interactive proof assistants, \cite{Müller2019} either proving the correctness of the piece of software or identify defects. \cite{Brain2024}
 
@@ -218,6 +207,36 @@ Now, for each part of the program, a deductive rule is established. If the hoare
 
 \subsubsection{Theorem Proving}
 The final step in deductive verification is to prove the generated verification conditions. Proof assistants, such as Coq/Rocq \cite{Chlipala2013}, support the user to construct formal proofs interactively, providing an environment for semi-automated proof construction and checking. Automated theorem provers, such as Z3 \cite{DeMoura2008}, aim to automatically find proofs for logical formulas without human intervention. However, even automated theorem provers occationally require user guidance when no proof can be found, \cite{Filliâtre2011} making deductive verification only semi-automatable in practice.
+
+\section{Comparison}
+\subsection{Strengths and Limitations}
+\subsubsection{Software Testing}
+Testing can only be conducted with a finite set of input values and scenarios. This inherently limits the ability of traditional testing to cover all possible states of a system. \cite{Kaner1999} To mitigate this limitation, input values of the same equivalence class are grouped together, and only representative values from each class are tested. \cite{Black2007} However, this approach still can miss edge cases or unexpected interactions between components that may lead to failures in real-world scenarios. In summary, software testing is, as Dijkstra famously stated  \cite{Dijkstra1972}, limited to proving existence of bugs, but inadequate to prove their absence.
+
+Another common objection against comprehensive testing is the high cost and time consumption associated with it. For instance, it is estimated that testing activities can account for roughly 50\% of the development time and more than 50\% of the overall project costs. \cite{Myers2011}.
+
+The human factor can also severely limit the effectiveness of testing: Testers are confronted with a multitude of cognitive biases \cite{Mohanani2020}. This effect is particularly pronounced if one of the developers has to test their own code, why this should be avoided. \cite{Burnstein2003}. Kaner et al. also outline that a false understanding of the goal of testing within management, that it's about proving the correctness of the software, might exert pressure on testers to overlook potential issues \cite{Kaner1999}.
+
+Considering all these limitations it might be appealing to ask, why even bother with testing at all? There is one major reason to consider: The earlier a bug is found in the development process, the cheaper it is to fix it. \cite{Boehm1976} A bug found in the design of the software will be tremendiously expensive to fix in the coding stage or even more at post-release. Software testing can be used at all stages of the development process and begin as early as possible to minimize development costs. \cite{Kaner1999} The methods outlined in section \ref{Software Testing - Classification of Methods} can be used at different stages of the development process, ensuring defects are found as early as possible - a clear advantage of software testing.
+
+Furthermore, software testing can be partially automated. Automated testing tools can execute predefined test cases, compare actual outcomes with expected results, and report discrepancies. \cite{Umar2019} Even the creation of test cases can be automated to some extent: For instance test cases can be created from a defined specification. \cite{Meyer2008} Fuzzy testing (or fuzzing) involves generating random or semi-random inputs to test the software's robustness against unexpected or malformed data. Additionally, with the recent advances in artificial intelligence, the creation of test cases can be further automated. \cite{Ramadan2024} However, Meyer \cite{Meyer2008} emphasizes that effective testing should both include automated and manual testing to be effective.
+
+\subsubsection{Model Checking}
+Clarke et al. highlight three strengths of model checking \cite{Clarke2018}: First, it can be fully automated, meaning no verification expertise is required to verify a hardware or software system. Second, it can be used at any stage of the development process, from early design to the final source code. Third, model checking works well for concurrent systems, where multiple components operate simultaneously and interact with each other, which is notoriously to replicate and to test.
+
+Particularly the great automatability makes it an appealing choice in practice, since primitive approaches to model checking is computing the result by brute-force. However, the lesser human intervention comes at the cost of significant computational resources being required \cite{Brain2024}.
+
+The biggest drawback, however, of model checking is the state explosion problem where an exponential growth of the state space occurs as the system complexity increases. \cite{McMillan1993} Since every state represents a memory snapshot of the system, the number of states grows exponentially with the number of variables in the system. \cite{Clarke2018} This can lead to infeasibility in verifying even smaller systems, as the number of states to be explored becomes unmanageable. Even though various techniques such as symbolic model checking \cite{McMillan1993} and bounded model checking \cite{Clarke2001} have been developed to mitigate this issue \cite{Clarke2012}, it remains a significant challenge in the field of formal verification.
+
+Furthermore, many systems in practice do simply not have a finite number of states, for instance when using unbounded data structures. In such cases, abstraction or approximation techniques must be employed to create a finite model that can be analyzed, which may introduce inaccuracies or miss certain behaviors of the original system. In these cases, a proof of correctness for the abstracted model does not necessarily imply correctness of the actual system. \cite{Clarke2018} \cite{Dingel1995}
+
+\subsubsection{Deductive Verification}
+Deductive verification offers the major advantage to model checking of being able to handle infinite state spaces \cite{Pourpouneh2016}, meaning systems with unbounded data structures can be verified directly without the need for abstraction. Abbasi et al. point out, though, that in practice the support for such data structures is often limited and dependent on the capabilities of the underlying theorem prover and still often challenging to automate \cite{Abbasi2021}.
+
+On the contrary, deductive verification is much less automatable than model checking \cite{Filliâtre2011} \cite{Archer2003}, often requiring significant human intervention to guide the proof process. This can make it more time-consuming and labor-intensive and requires a much higher level of expertise compared to model checking \cite{Brain2024}, being a barrier to its widespread adoption in practice \cite{Mosbahi2019}.
+
+\section{Formal Verification in Pratice}
+
 
 \section{Just a collection of resources for further use}
 In reactive systems like industrial control tasks or protocols the control
