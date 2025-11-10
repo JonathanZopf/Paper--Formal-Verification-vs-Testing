@@ -1,6 +1,3 @@
-Certainly! Below is a comprehensive `README.md` for your GitHub repository. This file includes an overview of your paper, instructions for building the LaTeX document, and details about the repository structure.
-
-```markdown
 # Formal Verification vs. Testing in Safety-Critical Systems
 
 **[Jonathan Zopf](mailto:jonathan.zopf@stud.hszg.de)**
@@ -11,21 +8,6 @@ Hochschule Zittau/Görlitz
 ## Overview
 
 This repository contains the LaTeX source code and related files for the paper **"Formal Verification vs. Testing in Safety-Critical Systems"**. The paper explores the benefits and challenges of applying formal verification in safety-critical software systems, comparing its effectiveness, costs, and practical considerations against traditional testing approaches. It provides an overview of different software verification approaches and examines their adoption in industry through literature and case studies.
-
----
-
-## Repository Structure
-
-```
-.
-├── README.md                  # This file
-├── paper.tex                  # Main LaTeX document
-├── references.bib             # Bibliography file
-├── hszg_logo.png              # Logo used in the title
-├── figures/                    # Directory for figures and diagrams
-│   └── ...
-└── build/                     # Directory for compiled output (PDF)
-```
 
 ---
 
@@ -45,7 +27,7 @@ To compile the LaTeX document, you need the following tools installed:
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-username/your-repository.git
+   git clone https://github.com/JonathanZopf/Paper--Formal-Verification-vs-Testing.git
    cd your-repository
    ```
 
@@ -83,7 +65,7 @@ If you use this work in your research, please cite it as follows:
   author={Zopf, Jonathan},
   journal={Hochschule Zittau/Görlitz},
   year={2025},
-  note={Available at: \url{https://github.com/your-username/your-repository}}
+  note={Available at: \url{https://github.com/JonathanZopf/Paper--Formal-Verification-vs-Testing}}
 }
 ```
 
@@ -94,11 +76,3 @@ If you use this work in your research, please cite it as follows:
 For questions or feedback, please contact:
 **Jonathan Zopf**
 [jonathan.zopf@stud.hszg.de](mailto:jonathan.zopf@stud.hszg.de)
-```
-
----
-
-### Notes:
-- Replace `your-username` and `your-repository` with your actual GitHub username and repository name.
-- If you have additional files (e.g., figures, datasets), include them in the `figures/` directory and update the `Repository Structure` section.
-- If you use a different license, update the `License` section accordingly.
