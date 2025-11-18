@@ -10,6 +10,8 @@
 \usepackage{multicol}
 \usepackage{caption}
 \usepackage{titling}
+\usepackage{parskip}
+\usepackage{float}
 \usetikzlibrary{shapes,automata,arrows,positioning}
 \usetikzlibrary{arrows.meta, positioning, shapes.callouts}
 \usetikzlibrary{calc}
@@ -67,40 +69,37 @@ Model checking is a verification technique where all possible states of a system
 
 Model checking requires defining a Kripke structure \( K \) (a state-transition graph) and a temporal logic formula \( \phi \) representing the specification to be verified. The model checker then systematically explores all possible states and transitions in \( K \) to determine whether \( \phi \) holds true in all reachable states (i.e., \( K \models \phi \)). If a violation is found, the model checker provides a counterexample trace that demonstrates how the specification can be violated \cite{Clarke2008,Clarke2018}.
 
-The following diagram, freely adapted from Clarke et al. \cite{Clarke2018}, illustrates the steps of the model checking process:
-\newline
-\newline
-\begin{tikzpicture}[
-    font=\small,
-    node distance=2.4cm and 2cm,
-    process/.style={rectangle, rounded corners=3pt, draw=black!70, thick, fill=blue!10, minimum width=2.8cm, minimum height=1cm, align=center},
-    artifact/.style={rectangle, draw=black!60, thick, fill=gray!5, rounded corners=2pt, minimum width=3cm, minimum height=0.9cm, align=center},
-    decision/.style={diamond, draw=black!70, thick, fill=orange!10, aspect=2, inner sep=1pt, align=center},
-    result/.style={rectangle, draw=black!80, thick, rounded corners=4pt, fill=green!5, align=left, text width=8cm, inner sep=6pt},
-    arrow/.style={-Stealth, thick},
-    scale=0.6,
-    transform shape
-]
-% Left side: system description
-\node[artifact] (desc) {System description};
-\node[artifact, below=0.9cm of desc] (kripke) {Kripke structure \( K \)\\\textit{representing system behavior}};
-% Right side: system specification
-\node[artifact, right=5cm of desc] (spec) {System specification};
-\node[artifact, below=0.9cm of spec] (formula) {Temporal-logic formula \( \varphi \)\\\textit{representing desired properties}};
-% Center bottom: model checker
-\node[process, below=2.2cm of $(kripke)!0.5!(formula)$] (checker) {Model checker\\checks whether \( K \models \varphi \)};
-% Output box
-\node[result, below=1.5cm of checker] (output) {
-\textbf{If } \( K \models \varphi \): return \textit{true}\\[4pt]
-\textbf{If } \( K \not\models \varphi \): return \textit{false} and provide counterexample
-};
-% Arrows
-\draw[arrow] (desc) -- (kripke);
-\draw[arrow] (spec) -- (formula);
-\draw[arrow] (kripke) -- (checker);
-\draw[arrow] (formula) -- (checker);
-\draw[arrow] (checker) -- (output);
-\end{tikzpicture}
+\begin{figure}[H]
+        \begin{tikzpicture}[
+            font=\small,
+            node distance=2.4cm and 2cm,
+            process/.style={rectangle, rounded corners=3pt, draw=black!70, thick, fill=blue!10, minimum width=2.8cm, minimum height=1cm, align=center},
+            artifact/.style={rectangle, draw=black!60, thick, fill=gray!5, rounded corners=2pt, minimum width=3cm, minimum height=0.9cm, align=center},
+            decision/.style={diamond, draw=black!70, thick, fill=orange!10, aspect=2, inner sep=1pt, align=center},
+            result/.style={rectangle, draw=black!80, thick, rounded corners=4pt, fill=green!5, align=left, text width=8cm, inner sep=6pt},
+            arrow/.style={-Stealth, thick},
+            scale=0.6,
+            transform shape
+        ]
+        % Your first TikZ diagram here
+        \node[artifact] (desc) {System description};
+        \node[artifact, below=0.9cm of desc] (kripke) {Kripke structure \( K \)\\\textit{representing system behavior}};
+        \node[artifact, right=5cm of desc] (spec) {System specification};
+        \node[artifact, below=0.9cm of spec] (formula) {Temporal-logic formula \( \varphi \)\\\textit{representing desired properties}};
+        \node[process, below=2.2cm of $(kripke)!0.5!(formula)$] (checker) {Model checker\\checks whether \( K \models \varphi \)};
+        \node[result, below=1.5cm of checker] (output) {
+        \textbf{If } \( K \models \varphi \): return \textit{true}\\[4pt]
+        \textbf{If } \( K \not\models \varphi \): return \textit{false} and provide counterexample
+        };
+        \draw[arrow] (desc) -- (kripke);
+        \draw[arrow] (spec) -- (formula);
+        \draw[arrow] (kripke) -- (checker);
+        \draw[arrow] (formula) -- (checker);
+        \draw[arrow] (checker) -- (output);
+        \end{tikzpicture}
+       \caption{The model checking process as presented by Clarke et al. \cite{Clarke2018}, freely adopted.}
+        \label{fig:modelchecking}
+    \end{figure}
 
 \subsubsection{Establishing a Model with Kripke Structures}
 A Kripke structure \cite{Kripke1959} is a transition system used to represent the behavior of a system in model checking. It is a finite directed graph where nodes represent system states and edges represent transitions between those states. States are labeled with atomic propositions that describe properties holding true in those states \cite{Clarke2018}.
@@ -122,18 +121,22 @@ An example of a simple Kripke structure with only 3 states is illustrated below.
 \end{itemize}
 
 This definition can be visualized as follows:
-\begin{tikzpicture}[shorten >=1pt, node distance=3cm, on grid, auto]
-    % Define the states
-    \node[state, initial, accepting] (s0) {$s_0$, $\{p\}$};
-    \node[state] (s1) [right=of s0] {$s_1$, $\{q, r\}$};
-    \node[state] (s2) [below=of s1] {$s_2$, $\{r\}$};
-    % Define the transitions
-    \path[->]
-    (s0) edge [loop above] node {} ()
-         edge node {} (s1)
-    (s1) edge node {} (s2)
-    (s2) edge node {} (s0);
-\end{tikzpicture}
+\begin{figure}[H]
+    \begin{tikzpicture}[shorten >=1pt, node distance=3cm, on grid, auto]
+        % Define the states
+        \node[state, initial, accepting] (s0) {$s_0$, $\{p\}$};
+        \node[state] (s1) [right=of s0] {$s_1$, $\{q, r\}$};
+        \node[state] (s2) [below=of s1] {$s_2$, $\{r\}$};
+        % Define the transitions
+        \path[->]
+        (s0) edge [loop above] node {} ()
+            edge node {} (s1)
+        (s1) edge node {} (s2)
+        (s2) edge node {} (s0);
+    \end{tikzpicture}
+    \caption{Example of a simple Kripke structure with three states conforming to the definition provided.}
+    \label{fig:kripke}
+\end{figure}
 
 \subsubsection{Defining Specifications with Temporal Logic}
 Specifications are the desired properties or behaviors that a system should exhibit. For example, "The system should always respond with a handshake." In model checking, these specifications are often expressed using temporal logic, which allows formal reasoning about the behavior of systems over time \cite{Clarke2018}.
